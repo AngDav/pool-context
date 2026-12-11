@@ -1,4 +1,4 @@
-import { addressPattern, snapshot } from './pool-data.mjs';
+import { addressPattern, snapshot } from './pool-data.mjs?v=2';
 
 const status = document.querySelector('#status');
 const results = document.querySelector('#results');

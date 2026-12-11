@@ -39,7 +39,7 @@ export async function snapshot(mint) {
     } catch (error) {
       accountError = error.message;
       try {
-        const fallbackUrl = new URL('./chain-observations.json', import.meta.url);
+        const fallbackUrl = new URL('./chain-observations.json?v=2', import.meta.url);
         const recorded = await json(fallbackUrl);
         for (const address of addresses) {
           if (Object.hasOwn(recorded.accounts, address)) accounts.set(address, recorded.accounts[address]);
