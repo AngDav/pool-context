@@ -22,6 +22,7 @@ export async function snapshot(mint) {
   const accounts = new Map();
   let slot = null;
   let accountError = null;
+  let accountCapturedAt = null;
   if (addresses.length) {
     try {
       const chain = await json(solana, {
@@ -37,6 +38,19 @@ export async function snapshot(mint) {
       addresses.forEach((address, index) => accounts.set(address, chain.result.value[index]?.owner ?? null));
     } catch (error) {
       accountError = error.message;
+      try {
+        const fallbackUrl = new URL('./chain-observations.json', import.meta.url);
+        const recorded = await json(fallbackUrl);
+        for (const address of addresses) {
+          if (Object.hasOwn(recorded.accounts, address)) accounts.set(address, recorded.accounts[address]);
+        }
+        if (accounts.size) {
+          slot = recorded.slot;
+          accountCapturedAt = recorded.capturedAt;
+        }
+      } catch {
+        // Keep the independent market data available if both account sources fail.
+      }
     }
   }
   const rows = pools.map(({ attributes: a, relationships: r }) => {
@@ -54,7 +68,7 @@ export async function snapshot(mint) {
       chainStatus: accounts.has(a.address) ? accounts.get(a.address) ? 'Observed' : 'Missing' : 'Unavailable',
     };
   });
-  return { fetchedAt: new Date().toISOString(), mint, slot, accountError, rows };
+  return { fetchedAt: new Date().toISOString(), mint, slot, accountError, accountCapturedAt, rows };
 }
 
 

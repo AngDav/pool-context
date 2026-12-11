@@ -49,7 +49,8 @@ function show(data) {
     }
   }
   status.textContent = rows.length ? `Retrieved ${new Date(data.fetchedAt).toLocaleString()} · ${data.slot === null ? 'Solana slot unavailable' : `Finalized slot ${data.slot.toLocaleString()}`}` : 'The market source returned no matching pools.';
-  if (data.accountError) status.append(` · ${data.accountError}`);
+  if (data.accountCapturedAt) status.append(` · Account fallback recorded ${new Date(data.accountCapturedAt).toLocaleString()}`);
+  else if (data.accountError) status.append(` · ${data.accountError}`);
   results.hidden = !rows.length;
 }
 

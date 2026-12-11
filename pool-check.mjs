@@ -6,6 +6,7 @@ const files = new Map([
   ['/app.js', ['app.js', 'text/javascript']],
   ['/style.css', ['style.css', 'text/css']],
   ['/pool-data.mjs', ['pool-data.mjs', 'text/javascript']],
+  ['/chain-observations.json', ['chain-observations.json', 'application/json']],
 ]);
 
 const server = createServer(async (request, response) => {

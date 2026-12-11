@@ -15,3 +15,5 @@ The [keyless onchain endpoints](https://docs.coingecko.com/docs/keyless-public-a
 ## How Solana is used
 
 The app checks pool addresses in one [`getMultipleAccounts`](https://solana.com/docs/rpc/http/getmultipleaccounts) request at finalized commitment. It displays the response slot, account presence, owning program and explorer links. Account presence does not attest to a pool’s volume, liquidity, or risks. Market and finalized-chain data are retrieved independently.
+
+If live RPC is unavailable, the app uses the checked-in account snapshot for addresses it covers, labels the capture time, and shows the other addresses as unavailable. Market data still loads separately from Coingecko.
