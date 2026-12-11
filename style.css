@@ -1,0 +1,22 @@
+:root { color-scheme: light; font: 16px/1.5 system-ui, sans-serif; background: #efeee8; color: #182821; }
+body { margin: 0; }
+main { max-width: 66rem; margin: 0 auto; padding: clamp(1rem, 5vw, 4rem); }
+header { border-bottom: 1px solid #a0aaa1; padding-bottom: 1.4rem; }
+h1 { font-family: Georgia, serif; font-size: clamp(3rem, 9vw, 7rem); font-weight: 400; letter-spacing: -.075em; margin: .15em 0; line-height: .95; }
+header p { max-width: 34rem; margin-bottom: 0; }
+.network { font: 600 .76rem ui-monospace, monospace; letter-spacing: .16em; }
+form { margin: 1.6rem 0; }
+label { display: block; font-weight: 600; margin-bottom: .4rem; }
+.actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+input, button { font: inherit; border: 1px solid #496657; border-radius: .25rem; padding: .55rem .75rem; }
+input { background: #fffdf6; color: inherit; width: min(100%, 26rem); box-sizing: border-box; }
+button { background: #173a2a; color: #fff; cursor: pointer; }
+button[type=button] { background: transparent; color: #173a2a; }
+a { color: #17533c; text-underline-offset: .15em; }
+small { display: block; color: #4c5e53; }
+.scroll { overflow-x: auto; }
+table { margin-top: .8rem; width: 100%; min-width: 38rem; border-collapse: collapse; }
+th, td { text-align: left; vertical-align: top; padding: .65rem .9rem .65rem 0; border-bottom: 1px solid #bec6be; font-variant-numeric: tabular-nums; }
+#summary { font-weight: 650; }
+.note, footer, #status { font-size: .875rem; }
+footer { margin-top: 1.8rem; }

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pool Context · Solana</title>
+<link rel="stylesheet" href="./style.css">
+<main>
+  <header><span class="network">SOLANA</span><h1>Pool Context</h1>
+  <p>Check which pools support a token’s reported activity and verify their accounts at a finalized Solana slot.</p></header>
+  <form id="search"><label for="mint">Token mint address</label><div class="actions">
+    <input id="mint" autocomplete="off" placeholder="Enter a Solana mint address">
+    <button>Compare pools</button><button type="button" id="trending">Trending</button>
+  </div></form>
+  <p id="status" role="status">Loading market and account data…</p>
+  <section id="results" hidden aria-label="Pool comparison">
+    <div id="summary"></div>
+    <div class="scroll"><table><thead><tr><th>Pool / DEX</th><th>Liquidity</th><th>24h volume</th><th>Turnover</th><th>Solana account</th></tr></thead><tbody id="pools"></tbody></table></div>
+    <p class="note">Turnover divides 24h reported volume by current pool liquidity. Pool coverage is limited to results returned by the source. Observed accounts establish account presence and program ownership at the displayed slot.</p>
+  </section>
+  <footer>Market data by <a href="https://www.coingecko.com/en/api">Coingecko API</a> via <a href="https://www.geckoterminal.com/solana/pools">GeckoTerminal</a>. Account data by <a href="https://solana.com/docs/rpc/http/getmultipleaccounts">Solana RPC</a>.</footer>
+</main>
+<script type="module" src="./app.js"></script>
